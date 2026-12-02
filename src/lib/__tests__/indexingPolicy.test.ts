@@ -21,6 +21,7 @@ describe('indexingPolicy', () => {
     const indexableEnKinds: IndexableRouteKind[] = [
       'home',
       'korean-name',
+      'personal-color',
       'map-hub',
       'chemistry-hub',
       'quiz',
@@ -95,13 +96,13 @@ describe('indexingPolicy', () => {
     expect(quizEs.alternates?.languages).toBeUndefined();
   });
 
-  it('produces a focused 60-URL sitemap with deterministic dates and no noindex URLs', () => {
+  it('produces a focused 61-URL sitemap with deterministic dates and no noindex URLs', () => {
     const entriesA = sitemap();
     const entriesB = sitemap();
     const urls = entriesA.map((e) => e.url);
 
-    expect(entriesA).toHaveLength(60);
-    expect(new Set(urls).size).toBe(60);
+    expect(entriesA).toHaveLength(61);
+    expect(new Set(urls).size).toBe(61);
 
     // Deterministic lastModified across calls
     expect(
@@ -126,6 +127,7 @@ describe('indexingPolicy', () => {
     expect(urls).toContain(BASE_URL);
     expect(urls).toContain(`${BASE_URL}/articles`);
     expect(urls).toContain(`${BASE_URL}/korean-name`);
+    expect(urls).toContain(`${BASE_URL}/personal-color`);
     expect(urls).toContain(`${BASE_URL}/map`);
     expect(urls).toContain(`${BASE_URL}/chemistry`);
     expect(urls).toContain(`${BASE_URL}/guide`);

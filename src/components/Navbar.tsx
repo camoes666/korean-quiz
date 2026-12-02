@@ -2,7 +2,7 @@
 
 import { useState, useRef, useEffect } from 'react';
 import Link from 'next/link';
-import { Flame, Zap, ChevronDown, Check, BookOpen, MapPin, Stamp, FileText } from 'lucide-react';
+import { Flame, Zap, ChevronDown, Check, BookOpen, MapPin, Stamp, FileText, Palette } from 'lucide-react';
 import { MAP_TRANSLATIONS } from '@/lib/mapTranslations';
 import { useRouter } from 'next/navigation';
 import { quizzes } from '@/data/quizzes';
@@ -104,6 +104,32 @@ export default function Navbar() {
                 : lang === 'pt'
                 ? 'Nome'
                 : 'Korean Name'}
+            </span>
+          </Link>
+
+          {/* Korean Personal Color Studio Link */}
+          <Link
+            href={localizePath('/personal-color', lang)}
+            className="flex items-center gap-1.5 px-2 sm:px-3 py-1.5 rounded-full border border-stone-200/90 bg-white hover:bg-stone-50 text-slate-900 font-semibold text-xs transition-colors shrink-0"
+            title={
+              lang === 'ko'
+                ? '12계절 퍼스널 컬러 진단'
+                : lang === 'es'
+                ? 'Test de Colorimetría Coreana'
+                : lang === 'pt'
+                ? 'Coloração Pessoal Coreana'
+                : 'Korean Personal Color Studio'
+            }
+          >
+            <Palette className="w-3.5 h-3.5 text-rose-600" strokeWidth={1.75} />
+            <span className="hidden xl:inline">
+              {lang === 'ko'
+                ? '퍼스널 컬러'
+                : lang === 'es'
+                ? 'Colorimetría'
+                : lang === 'pt'
+                ? 'Coloração'
+                : 'Personal Color'}
             </span>
           </Link>
 

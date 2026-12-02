@@ -1408,3 +1408,230 @@ export function generateArticleJsonLd(
 
   return [articleSchema, breadcrumbSchema];
 }
+
+// ==================== PERSONAL COLOR STUDIO ====================
+
+const PERSONAL_COLOR_TITLE: LocalizedStringMap = {
+  en: 'Korean Personal Color Test (12-Season Palette & Virtual Drape) | K-Pulse',
+  es: 'Test de Colorimetría Coreana (Paleta 12 Estaciones y Draping) | K-Pulse',
+  pt: 'Teste de Coloração Pessoal Coreana (Paleta 12 Estações) | K-Pulse',
+  ko: '한국 퍼스널 컬러 자가진단 (12계절 팔레트 · 가상 드레이핑) | K-Pulse',
+};
+
+const PERSONAL_COLOR_DESC: LocalizedStringMap = {
+  en: 'Take a 60-second Seoul-style 12-season personal color diagnosis. Get your 8 best hex swatches, 4 shades to avoid, K-Beauty lip & blush shades, local virtual drape mirror, and 9:16 PNG card.',
+  es: 'Haz tu test de colorimetría coreana de 12 estaciones en 60 segundos. Obtén 8 tonos ideales con código HEX, 4 tonos a evitar, maquillaje K-Beauty, espejo virtual local y tarjeta 9:16.',
+  pt: 'Faça seu teste de coloração pessoal coreana de 12 estações em 60 segundos. Receba 8 cores ideais com código HEX, 4 tons para evitar, maquiagem K-Beauty, provador virtual local e cartão 9:16.',
+  ko: '60초 서울식 12계절 퍼스널 컬러 정밀 진단. 베스트 8 컬러 HEX 코드, 워스트 4 컬러, 립·블러셔 K-뷰티 추천, 기기 내 가상 드레이핑 천 대보기와 9:16 팔레트 카드를 무료로 저장하세요.',
+};
+
+export function getPersonalColorFaq(locale: SiteLocale): FaqItem[] {
+  if (locale === 'es') {
+    return [
+      {
+        question: '¿Cómo funciona el sistema coreano de colorimetría de 12 estaciones?',
+        answer:
+          'Los estudios de Seúl evalúan cuatro ejes: temperatura (cálido frente a frío), valor (claro frente a profundo), croma (suave frente a puro) y contraste natural entre piel, ojos y cabello para ubicar tu tono exacto entre las 12 subestaciones.',
+      },
+      {
+        question: '¿Mi foto se sube a algún servidor al usar el espejo virtual de draping?',
+        answer:
+          'No. La vista previa del espejo virtual funciona al 100% en tu propio navegador usando URL locales del dispositivo. Ninguna imagen se envía, guarda ni comparte fuera de tu pantalla.',
+      },
+      {
+        question: '¿Cómo uso los códigos HEX y la tarjeta 9:16 al comprar ropa o maquillaje K-Beauty?',
+        answer:
+          'Cada paleta incluye 8 códigos HEX listos para copiar y una tarjeta vertical 9:16 con tus tonos recomendados, tonos a evitar, metales, cabello y labiales para consultar desde el móvil al elegir prendas o tintes.',
+      },
+      {
+        question: '¿Por qué aparecen dos estaciones cercanas junto a mi resultado principal?',
+        answer:
+          'Además de tu estación principal, mostramos tu segunda coincidencia más cercana según tus puntuaciones en 4 ejes y tu estación hermana (como Primavera Clara con Verano Claro) para ampliar tus neutros diarios.',
+      },
+    ];
+  }
+
+  if (locale === 'pt') {
+    return [
+      {
+        question: 'Como funciona a coloração pessoal coreana de 12 estações?',
+        answer:
+          'Os estúdios de Seul analisam quatro eixos: temperatura (quente vs. frio), profundidade (claro vs. escuro), saturação (suave vs. vivo) e nível de contraste entre pele, olhos e cabelo para identificar sua subestação exata entre 12 tipos.',
+      },
+      {
+        question: 'Minha foto é enviada para algum servidor ao usar o provador virtual?',
+        answer:
+          'Não. O espelho virtual funciona 100% localmente no seu navegador usando leitura em memória do dispositivo. Nenhuma foto sai do seu aparelho ou é armazenada.',
+      },
+      {
+        question: 'Como usar os códigos HEX e o cartão 9:16 para escolher maquiagem K-Beauty e roupas?',
+        answer:
+          'Você recebe 8 códigos HEX copiáveis e um cartão vertical 9:16 com paleta ideal, 4 tons a evitar, metais, cores de cabelo e sugestões de batom e blush para consultar rapidamente no celular.',
+      },
+      {
+        question: 'Qual é a diferença entre segunda estação próxima e estação irmã?',
+        answer:
+          'A segunda estação vem diretamente da sua pontuação nos 4 eixos do teste, enquanto a estação irmã representa o tom vizinho clássico na colorimetria coreana que compartilha uma característica dominante com você.',
+      },
+    ];
+  }
+
+  if (locale === 'ko') {
+    return [
+      {
+        question: '서울 스튜디오식 12계절 퍼스널 컬러는 어떤 기준으로 진단하나요?',
+        answer:
+          '온도감(웜·쿨), 명도(라이트·딥), 채도(뮤트·브라이트), 그리고 이목구비 명암 대비(저대비·고대비)의 4가지 색채 축을 점수화하여 12가지 세부 톤 중 가장 가까운 타입을 도출합니다.',
+      },
+      {
+        question: '가상 드레이핑 천 대보기 기능에서 내 사진이 서버에 저장되나요?',
+        answer:
+          '아니요. 업로드한 사진은 브라우저 메모리에서만 로컬로 표시되며 외부 서버로 전송되거나 저장되지 않습니다. 다른 페이지를 열거나 지우면 즉시 해제됩니다.',
+      },
+      {
+        question: '베스트 8 HEX 코드와 9:16 팔레트 카드는 어떻게 활용하나요?',
+        answer:
+          '각 컬러 칩을 클릭해 HEX 코드를 바로 복사하거나, 9:16 고화질 팔레트 PNG 카드를 휴대폰에 저장해 쇼핑·염색·립 컬러 고를 때 참고용 가이드로 활용할 수 있습니다.',
+      },
+      {
+        question: '메인 결과 외에 2순위 톤과 호환(자매) 톤이 함께 나오는 이유는 무엇인가요?',
+        answer:
+          '실제 사람 피부에는 여러 색채 요소가 함께 존재하므로, 4축 거리 기준 2순위 톤과 한국 퍼스널 컬러 이론상 핵심 축을 공유하는 호환 톤을 함께 제시해 데일리 스타일링 폭을 넓혀줍니다.',
+      },
+    ];
+  }
+
+  return [
+    {
+      question: 'How does the Korean 12-season personal color system work?',
+      answer:
+        'Seoul color studios evaluate four color dimensions: undertone temperature (Warm vs Cool), value (Light vs Deep), chroma (Muted vs Clear), and natural feature contrast to pinpoint your exact match among 12 seasonal sub-tones.',
+    },
+    {
+      question: 'Is my photo uploaded to any server when using the Virtual Drape Mirror?',
+      answer:
+        'No. The Virtual Drape Mirror runs strictly inside your own browser using a temporary local object URL. Your photo never leaves your device and is cleared as soon as you reset or close the tab.',
+    },
+    {
+      question: 'How can I use the 8 HEX swatches and 9:16 PNG card?',
+      answer:
+        'Tap any swatch to copy its exact HEX code and preview it in the draping mirror, or save the 9:16 Seoul Palette Card as a quick mobile reference when shopping for clothing, jewelry metals, hair dye, or K-Beauty lip tints.',
+    },
+    {
+      question: 'What is the difference between my runner-up match and sister season?',
+      answer:
+        'Your runner-up season comes directly from your 4-axis quiz scores, while your sister season is the classic Korean color-theory neighbor that shares your dominant temperature, brightness, or clarity trait.',
+    },
+  ];
+}
+
+export function getPersonalColorMetadata(locale: SiteLocale): Metadata {
+  return buildPageMetadata({
+    routeKind: 'personal-color',
+    basePath: '/personal-color',
+    locale,
+    title: pickLocale(PERSONAL_COLOR_TITLE, locale),
+    description: pickLocale(PERSONAL_COLOR_DESC, locale),
+    ogImage: '/images/og/personal-color.png',
+    keywords:
+      locale === 'es'
+        ? [
+            'test de colorimetria coreana',
+            'colorimetria 12 estaciones',
+            'que estacion de color soy',
+            'paleta de colores personales',
+            'colorimetria kbeauty',
+            'k-pulse',
+          ]
+        : locale === 'pt'
+        ? [
+            'teste de coloracao pessoal coreana',
+            'coloracao pessoal 12 estacoes',
+            'qual minha cartela de cores',
+            'paleta de cores pessoal',
+            'colorimetria kbeauty',
+            'k-pulse',
+          ]
+        : locale === 'ko'
+        ? [
+            '퍼스널 컬러 자가진단',
+            '12계절 퍼스널 컬러 테스트',
+            '봄웜 여름쿨 가을웜 겨울쿨 진단',
+            '가상 드레이핑',
+            '퍼스널 컬러 팔레트',
+          ]
+        : [
+            'korean personal color analysis test',
+            '12 season personal color test',
+            'what season am i color analysis',
+            'korean color palette generator',
+            'virtual color draping test',
+            'kbeauty personal color',
+          ],
+  });
+}
+
+export function generatePersonalColorJsonLd(locale: SiteLocale) {
+  const pageUrl = buildLocalizedUrl('/personal-color', locale);
+  const homeUrl = buildLocalizedUrl('/', locale);
+  const title = pickLocale(PERSONAL_COLOR_TITLE, locale);
+  const desc = pickLocale(PERSONAL_COLOR_DESC, locale);
+  const homeLabel =
+    locale === 'es' ? 'Inicio' : locale === 'pt' ? 'Início' : locale === 'ko' ? '홈' : 'Home';
+  const studioLabel =
+    locale === 'es'
+      ? 'Colorimetría Coreana'
+      : locale === 'pt'
+      ? 'Coloração Pessoal'
+      : locale === 'ko'
+      ? '퍼스널 컬러 진단'
+      : 'Personal Color Studio';
+
+  const webAppSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: title,
+    url: pageUrl,
+    applicationCategory: 'LifestyleApplication',
+    operatingSystem: 'All',
+    inLanguage: locale,
+    description: desc,
+    image: `${BASE_URL}/images/og/personal-color.png`,
+    offers: {
+      '@type': 'Offer',
+      price: '0',
+      priceCurrency: 'USD',
+    },
+  };
+
+  const faqSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: getPersonalColorFaq(locale).map(({ question, answer }) => ({
+      '@type': 'Question',
+      name: question,
+      acceptedAnswer: { '@type': 'Answer', text: answer },
+    })),
+  };
+
+  const breadcrumbSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      {
+        '@type': 'ListItem',
+        position: 1,
+        name: homeLabel,
+        item: homeUrl,
+      },
+      {
+        '@type': 'ListItem',
+        position: 2,
+        name: studioLabel,
+        item: pageUrl,
+      },
+    ],
+  };
+
+  return [webAppSchema, faqSchema, breadcrumbSchema];
+}

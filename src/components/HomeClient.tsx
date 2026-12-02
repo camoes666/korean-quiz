@@ -10,7 +10,7 @@ import AdPlaceholder from '@/components/AdPlaceholder';
 import HeroCarousel from '@/components/HeroCarousel';
 import PlayerLevelCard from '@/components/PlayerLevelCard';
 import LeaderboardCard from '@/components/LeaderboardCard';
-import { Trophy, ArrowRight, Tag, BookOpen, MapPin, Stamp, Clock } from 'lucide-react';
+import { Trophy, ArrowRight, Tag, BookOpen, MapPin, Stamp, Clock, Palette } from 'lucide-react';
 import { useLanguage } from '@/context/LanguageContext';
 import { useGame } from '@/context/GameContext';
 import { trackMapCtaClick } from '@/lib/analytics';
@@ -299,6 +299,134 @@ export default function HomeClient({
                       : lang === 'pt'
                       ? 'Áudio coreano + Cartão 9:16'
                       : 'Korean audio + 9:16 PNG card'}
+                  </span>
+                  <span className="font-mono text-[#14151A] font-semibold">→</span>
+                </div>
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 1.45 FEATURED STUDIO: KOREAN 12-SEASON PERSONAL COLOR ATELIER */}
+      <section className="max-w-6xl mx-auto px-4 sm:px-6 pt-5 w-full">
+        <div className="rounded-2xl bg-[#FAF8F5] border border-stone-200 p-6 sm:p-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+            <div className="lg:col-span-7 space-y-3">
+              <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded border border-stone-200 bg-white text-[11px] font-mono font-medium text-stone-700">
+                <span className="flex items-center gap-1" aria-hidden="true">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#F29479]" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#9EB7E5]" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#B8532E]" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#254AA5]" />
+                </span>
+                <span>
+                  {lang === 'ko'
+                    ? '서울 12계절 퍼스널 컬러 아틀리에'
+                    : lang === 'es'
+                    ? 'Estudio Coreano de Colorimetría · 12 Estaciones'
+                    : lang === 'pt'
+                    ? 'Estúdio Coreano de Coloração · 12 Estações'
+                    : 'Seoul 12-Season Color Atelier'}
+                </span>
+              </div>
+
+              <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-[#14151A] leading-snug">
+                {lang === 'ko'
+                  ? '60초 서울식 12계절 퍼스널 컬러 진단과 가상 드레이핑 팔레트'
+                  : lang === 'es'
+                  ? 'Descubre tu estación coreana exacta, 8 códigos HEX y tonos K-Beauty'
+                  : lang === 'pt'
+                  ? 'Descubra sua estação coreana exata, 8 códigos HEX e tons K-Beauty'
+                  : 'Find your Korean 12-season color palette, HEX swatches, and K-Beauty shades'}
+              </h2>
+
+              <p className="text-xs sm:text-sm text-stone-600 leading-relaxed max-w-2xl">
+                {lang === 'ko'
+                  ? '10단계 시각 비교로 나의 세부 톤을 진단하고, 베스트 8 컬러 HEX 코드, 립·치크 추천, 브라우저 내 가상 드레이핑 천 대보기 및 9:16 팔레트 카드를 저장하세요.'
+                  : lang === 'es'
+                  ? 'Completa 10 comparaciones visuales de telas para recibir 8 tonos ideales, 4 a evitar, espejo virtual en tu dispositivo y tarjeta PNG 9:16.'
+                  : lang === 'pt'
+                  ? 'Complete 10 comparações visuais de tecidos para receber 8 cores ideais, 4 para evitar, provador virtual local e cartão PNG 9:16.'
+                  : 'Complete 10 visual draping steps to get 8 wearable HEX swatches, 4 shades to avoid, a local virtual drape mirror, and a 9:16 PNG palette card.'}
+              </p>
+
+              <div className="pt-1">
+                <Link
+                  href={localizePath('/personal-color', lang)}
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#14151A] hover:bg-stone-800 text-white font-semibold text-xs sm:text-sm transition-colors"
+                >
+                  <Palette className="w-4 h-4 text-rose-300" strokeWidth={1.5} />
+                  <span>
+                    {lang === 'ko'
+                      ? '60초 퍼스널 컬러 진단 시작하기'
+                      : lang === 'es'
+                      ? 'Hacer diagnóstico de 60s'
+                      : lang === 'pt'
+                      ? 'Fazer diagnóstico em 60s'
+                      : 'Take 60s Color Diagnosis'}
+                  </span>
+                  <ArrowRight className="w-4 h-4" strokeWidth={1.5} />
+                </Link>
+              </div>
+            </div>
+
+            {/* Right: 4-Season Swatch Grid Preview */}
+            <div className="lg:col-span-5">
+              <Link
+                href={localizePath('/personal-color', lang)}
+                className="block rounded-xl bg-white border border-stone-200 p-5 shadow-xs hover:border-stone-300 transition-colors space-y-3"
+              >
+                <div className="flex items-center justify-between text-[10px] font-mono text-stone-500 pb-2.5 border-b border-stone-100">
+                  <span>K-PULSE · 12-SEASON PALETTE</span>
+                  <span className="text-[#14151A] font-semibold">4-AXIS DRAPING</span>
+                </div>
+
+                <div className="space-y-2.5">
+                  {[
+                    {
+                      label: lang === 'ko' ? '봄 웜 라이트' : 'Spring Light',
+                      chips: ['#F9B8A3', '#FCE29B', '#F59782', '#A5D8C1', '#94C9E4'],
+                    },
+                    {
+                      label: lang === 'ko' ? '여름 쿨 뮤트' : 'Summer Mute',
+                      chips: ['#C6909F', '#9E85A3', '#8FA4B8', '#9DB8B0', '#86586C'],
+                    },
+                    {
+                      label: lang === 'ko' ? '가을 웜 딥' : 'Autumn Deep',
+                      chips: ['#6F2426', '#284534', '#382218', '#9E4224', '#B47F34'],
+                    },
+                    {
+                      label: lang === 'ko' ? '겨울 쿨 브라이트' : 'Winter Bright',
+                      chips: ['#D81B60', '#1E54D8', '#009E8E', '#E61E4D', '#14151A'],
+                    },
+                  ].map((row) => (
+                    <div key={row.label} className="flex items-center justify-between gap-3">
+                      <span className="text-xs font-medium text-stone-700 w-28 truncate">
+                        {row.label}
+                      </span>
+                      <div className="flex items-center gap-1.5 flex-1">
+                        {row.chips.map((hex) => (
+                          <span
+                            key={hex}
+                            className="h-5 flex-1 rounded border border-stone-900/10"
+                            style={{ backgroundColor: hex }}
+                          />
+                        ))}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+
+                <div className="pt-2.5 border-t border-stone-100 flex items-center justify-between text-[11px] text-stone-500">
+                  <span>
+                    {lang === 'ko'
+                      ? '가상 드레이핑 + HEX 복사 + 9:16 PNG'
+                      : lang === 'es'
+                      ? 'Espejo virtual + HEX + PNG 9:16'
+                      : lang === 'pt'
+                      ? 'Espelho virtual + HEX + PNG 9:16'
+                      : 'Virtual drape + HEX copy + 9:16 PNG'}
                   </span>
                   <span className="font-mono text-[#14151A] font-semibold">→</span>
                 </div>

@@ -415,6 +415,97 @@ async function generateAll() {
       .toFile(koreanNameOutputPath);
   }
   console.log(`Generated OG Image for korean-name -> ${koreanNameOutputPath}`);
+
+  // Generate dedicated editorial OG banner for Korean Personal Color Studio (/personal-color)
+  const personalColorOutputPath = path.join(OUTPUT_DIR, 'personal-color.png');
+  const ogSeasons = [
+    { label: 'Spring Warm Light', kr: '봄 웜 라이트', chips: ['#F9B8A3', '#FCE29B', '#F59782', '#A5D8C1', '#94C9E4'] },
+    { label: 'Summer Cool Mute', kr: '여름 쿨 뮤트', chips: ['#C6909F', '#9E85A3', '#8FA4B8', '#9DB8B0', '#86586C'] },
+    { label: 'Autumn Warm Deep', kr: '가을 웜 딥', chips: ['#6F2426', '#284534', '#382218', '#9E4224', '#B47F34'] },
+    { label: 'Winter Cool Bright', kr: '겨울 쿨 브라이트', chips: ['#D81B60', '#1E54D8', '#009E8E', '#E61E4D', '#14151A'] },
+  ];
+
+  const swatchRowsSvg = ogSeasons
+    .map((row, rIdx) => {
+      const y = 78 + rIdx * 96;
+      const chipsSvg = row.chips
+        .map(
+          (hex, cIdx) =>
+            `<rect x="${18 + cIdx * 76}" y="${y + 34}" width="66" height="40" rx="8" fill="${hex}" stroke="rgba(20,21,26,0.12)" stroke-width="1.5"/>`
+        )
+        .join('');
+      return `
+        <text x="20" y="${y + 20}" fill="#14151A" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="800">${row.label}</text>
+        <text x="398" y="${y + 20}" fill="#78716C" font-family="Malgun Gothic, Arial, sans-serif" font-size="14" font-weight="700" text-anchor="end">${row.kr}</text>
+        ${chipsSvg}
+      `;
+    })
+    .join('');
+
+  const personalColorSvg = `
+    <svg width="1200" height="630" viewBox="0 0 1200 630" xmlns="http://www.w3.org/2000/svg">
+      <rect width="1200" height="630" fill="#F7F5F1"/>
+      <rect x="20" y="20" width="1160" height="590" rx="28" fill="none" stroke="#DDD7CC" stroke-width="3"/>
+      <rect x="34" y="34" width="1132" height="562" rx="22" fill="none" stroke="rgba(20, 21, 26, 0.08)" stroke-width="1.5"/>
+
+      <!-- Eyebrow -->
+      <g transform="translate(72, 72)">
+        <rect width="412" height="44" rx="10" fill="#FFFFFF" stroke="#E5DED3" stroke-width="2"/>
+        <circle cx="24" cy="22" r="6" fill="#F29479"/>
+        <circle cx="42" cy="22" r="6" fill="#9EB7E5"/>
+        <circle cx="60" cy="22" r="6" fill="#B8532E"/>
+        <circle cx="78" cy="22" r="6" fill="#254AA5"/>
+        <text x="98" y="28" fill="#14151A" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="800">
+          SEOUL 12-SEASON COLOR STUDIO
+        </text>
+      </g>
+
+      <!-- Main Title -->
+      <text x="72" y="194" fill="#14151A" font-family="Arial, Helvetica, sans-serif" font-size="45" font-weight="900" letter-spacing="-0.5">
+        Korean Personal Color
+      </text>
+      <text x="72" y="250" fill="#14151A" font-family="Arial, Helvetica, sans-serif" font-size="45" font-weight="900" letter-spacing="-0.5">
+        Analysis &amp; Swatch Card
+      </text>
+      <text x="72" y="312" fill="#57534E" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="600">
+        12-Season Palette · K-Beauty Makeup · 9:16 Swatch Card
+      </text>
+
+      <!-- Feature Chips -->
+      <g transform="translate(72, 354)">
+        <rect width="196" height="44" rx="10" fill="#FFFFFF" stroke="#DDD7CC" stroke-width="1.5"/>
+        <text x="98" y="28" fill="#14151A" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" text-anchor="middle">10 Visual Steps</text>
+        <rect x="210" width="204" height="44" rx="10" fill="#FFFFFF" stroke="#DDD7CC" stroke-width="1.5"/>
+        <text x="312" y="28" fill="#14151A" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" text-anchor="middle">8 Best HEX Codes</text>
+        <rect x="428" width="184" height="44" rx="10" fill="#FFFFFF" stroke="#DDD7CC" stroke-width="1.5"/>
+        <text x="520" y="28" fill="#14151A" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" text-anchor="middle">Virtual Drape</text>
+      </g>
+
+      <!-- Bottom CTA -->
+      <g transform="translate(72, 488)">
+        <rect width="268" height="58" rx="14" fill="#14151A"/>
+        <text x="134" y="36" fill="#FFFFFF" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="800" text-anchor="middle">
+          Start 60s Test →
+        </text>
+      </g>
+      <text x="368" y="524" fill="#57534E" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700">
+        kpulsequiz.com/personal-color
+      </text>
+
+      <!-- Right Specimen Card -->
+      <g transform="translate(718, 72)">
+        <rect width="416" height="482" rx="24" fill="#FFFFFF" stroke="#DDD7CC" stroke-width="2"/>
+        <text x="20" y="38" fill="#78716C" font-family="monospace" font-size="15" font-weight="700">K-PULSE · 4-SEASON SPECIMEN</text>
+        <line x1="20" y1="54" x2="396" y2="54" stroke="#EBE6DD" stroke-width="1.5"/>
+        ${swatchRowsSvg}
+      </g>
+    </svg>
+  `;
+
+  await sharp(Buffer.from(personalColorSvg))
+    .png({ quality: 90 })
+    .toFile(personalColorOutputPath);
+  console.log(`Generated OG Image for personal-color -> ${personalColorOutputPath}`);
 }
 
 generateAll().catch(console.error);

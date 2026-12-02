@@ -8,6 +8,7 @@ export interface StoredUserProfile {
   mbti?: string;
   lastKoreanName?: string;
   lastKoreanRomanized?: string;
+  lastPersonalColorId?: string;
 }
 
 /**

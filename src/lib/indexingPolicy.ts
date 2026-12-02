@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import type { SiteLocale } from './i18nRoutes';
 
-export const SITE_LAST_UPDATED = '2026-11-25';
+export const SITE_LAST_UPDATED = '2026-12-02';
 
 /**
  * Only index the primary English pages during AdSense review so multi-locale
@@ -19,6 +19,7 @@ export const INDEX_THIN_DERIVATIVE_PAGES = false;
 export type IndexableRouteKind =
   | 'home'
   | 'korean-name'
+  | 'personal-color'
   | 'map-hub'
   | 'map-spot'
   | 'map-course'

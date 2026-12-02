@@ -491,3 +491,27 @@ https://kpulsequiz.com/{경로}?utm_source=pinterest&utm_medium=social&utm_campa
 - **Format F — K-사주 한국 이름 스튜디오 (`korean-name/`, 18장)**: 6가지 카드 에디션(Celadon, Seoul Rose, Najeon Dark, 성씨 도감, 오행 가이드, K-드라마) × `ES / EN / PT`
 - **Format G — 추천 성지순례 일일 코스 (`courses/`, 18장)**: BTS 서울·부산·대구, BLACKPINK 서울, Stray Kids 서울, BIG3 소속사+북촌 6개 코스 × `ES / EN / PT`
 - **Format H — 핵심 스팟 개별 주소 가이드 (`spots/`, 18장)**: HYBE, 유정식당, 주문진 정류장, 감천벽화, 하우스 도산, JYP 6곳 × `ES / EN / PT`
+
+---
+
+## 7. 🎨 [Format I · 42장] 한국 12계절 퍼스널 컬러 진단 팔레트 핀 (`personal-color/`)
+
+> **바로 복사해서 업로드하려면**: `npm run generate:pins` 실행 시 생성되는 [`PERSONAL_COLOR_PINS_GUIDE.md`](../public/images/pinterest/PERSONAL_COLOR_PINS_GUIDE.md)와 [`personal-color-pins-manifest.csv`](../public/images/pinterest/personal-color-pins-manifest.csv)에 **42장 전체**(12계절 × 3언어 = 36장 + 스튜디오 인트로/언더톤 비교 = 6장)의 파일 경로·보드·제목·설명·UTM 랜딩 URL이 정리되어 있습니다.
+
+### 추천 신규 보드 세팅 (뷰티 & 컬러 팔레트 저장 전용)
+- **EN Board**: `Korean Personal Color Analysis & 12-Season Palettes 🎨🇰🇷`
+  ```text
+  Korean 12-season personal color analysis palettes, HEX color swatches, K-Beauty lip and blush shades, and warm vs cool undertone guides from Seoul color studios.
+  ```
+- **ES Board**: `Colorimetría Coreana, Paleta de Colores y Estilo K-Beauty 🎨🇰🇷`
+  ```text
+  Guías de colorimetría coreana de 12 estaciones, códigos HEX ideales, tonos de maquillaje K-Beauty y comparación de subtonos cálidos y fríos.
+  ```
+- **PT Board**: `Coloração Pessoal Coreana, Paleta de Cores e K-Beauty 🎨🇰🇷`
+  ```text
+  Cartelas de coloração pessoal coreana de 12 estações, códigos HEX, tons de maquiagem K-Beauty e guias de subtom quente e frio.
+  ```
+
+### 포함된 핀 구성 (총 42장)
+- **12계절 팔레트 치트시트 (36장)**: Spring Light/Bright/True, Summer Light/Mute/True, Autumn Mute/True/Deep, Winter Bright/True/Deep × `ES / EN / PT` (`?season=<id>` 랜딩 연동)
+- **스튜디오 훅 핀 (6장)**: 12계절 4분할 팔레트 프리뷰(3장) + 웜톤 vs 쿨톤 언더톤 비교 치트시트(3장)

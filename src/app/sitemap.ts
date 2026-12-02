@@ -73,6 +73,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     0.96,
     siteLastUpdatedDate
   );
+  const personalColorUrls = expandLocalizedEntries(
+    '/personal-color',
+    'weekly',
+    0.96,
+    siteLastUpdatedDate
+  );
   const mapUrls = expandLocalizedEntries('/map', 'weekly', 0.95, siteLastUpdatedDate);
   const mapCourseUrls = INDEX_THIN_DERIVATIVE_PAGES
     ? MAP_COURSES.flatMap((course) =>
@@ -150,6 +156,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...articlesHubUrls,
     ...articleDetailUrls,
     ...koreanNameUrls,
+    ...personalColorUrls,
     ...mapUrls,
     ...mapCourseUrls,
     ...mapSpotUrls,

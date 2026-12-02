@@ -34,6 +34,8 @@ describe('i18nRoutes', () => {
   it('distinguishes localizable vs root-only paths', () => {
     expect(isLocalizablePath('/')).toBe(true);
     expect(isLocalizablePath('/korean-name')).toBe(true);
+    expect(isLocalizablePath('/personal-color')).toBe(true);
+    expect(isLocalizablePath('/es/personal-color')).toBe(true);
     expect(isLocalizablePath('/es/quiz/which-bts-member-are-you')).toBe(true);
     expect(isLocalizablePath('/chemistry/bts')).toBe(true);
     expect(isLocalizablePath('/map')).toBe(true);
@@ -58,6 +60,10 @@ describe('i18nRoutes', () => {
     expect(localizePath('/#quizzes', 'es')).toBe('/es#quizzes');
     expect(localizePath('/es/#quizzes', 'en')).toBe('/#quizzes');
     expect(localizePath('/korean-name', 'pt')).toBe('/pt/korean-name');
+    expect(localizePath('/personal-color', 'es')).toBe('/es/personal-color');
+    expect(localizePath('/pt/personal-color?season=summer-mute', 'ko')).toBe(
+      '/ko/personal-color?season=summer-mute'
+    );
     expect(localizePath('/es/korean-name?y=2002&mo=5', 'ko')).toBe('/ko/korean-name?y=2002&mo=5');
     expect(localizePath('/map?group=bts', 'es')).toBe('/es/map?group=bts');
     expect(localizePath('/map/hybe-yongsan-headquarters', 'es')).toBe(
@@ -87,6 +93,8 @@ describe('i18nRoutes', () => {
     expect(buildLocalizedUrl('/', 'en')).toBe(BASE_URL);
     expect(buildLocalizedUrl('/', 'es')).toBe(`${BASE_URL}/es`);
     expect(buildLocalizedUrl('/korean-name', 'pt')).toBe(`${BASE_URL}/pt/korean-name`);
+    expect(buildLocalizedUrl('/personal-color', 'en')).toBe(`${BASE_URL}/personal-color`);
+    expect(buildLocalizedUrl('/personal-color', 'ko')).toBe(`${BASE_URL}/ko/personal-color`);
 
     const alt = buildHreflangAlternates('/quiz/which-blackpink-member-are-you', 'es');
     expect(alt.canonical).toBe(`${BASE_URL}/es/quiz/which-blackpink-member-are-you`);

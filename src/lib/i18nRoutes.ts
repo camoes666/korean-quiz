@@ -76,6 +76,7 @@ export function isLocalizablePath(pathname: string): boolean {
   const pathOnly = stripLocalePrefix(pathname.split('?')[0].split('#')[0]);
   if (pathOnly === '/' || pathOnly === '') return true;
   if (pathOnly === '/korean-name') return true;
+  if (pathOnly === '/personal-color') return true;
   if (pathOnly === '/map' || pathOnly.startsWith('/map/')) return true;
   if (pathOnly === '/chemistry' || pathOnly.startsWith('/chemistry/')) return true;
   if (pathOnly === '/quiz' || pathOnly.startsWith('/quiz/')) return true;

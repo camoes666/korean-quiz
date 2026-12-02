@@ -208,6 +208,9 @@ export default function Footer({ articleCount }: { articleCount?: number }) {
               <Link href={localizePath('/korean-name', lang)} className="hover:text-slate-900 transition-colors font-semibold text-slate-900">
                 {lang === 'ko' ? '한국 이름 작명' : lang === 'es' ? 'Nombre Coreano' : lang === 'pt' ? 'Nome Coreano' : 'Korean Name'}
               </Link>
+              <Link href={localizePath('/personal-color', lang)} className="hover:text-slate-900 transition-colors font-semibold text-slate-900">
+                {lang === 'ko' ? '퍼스널 컬러' : lang === 'es' ? 'Colorimetría' : lang === 'pt' ? 'Coloração Pessoal' : 'Personal Color'}
+              </Link>
               <Link href={localizePath('/chemistry', lang)} className="hover:text-slate-900 transition-colors">
                 {lang === 'ko' ? '아이돌 궁합' : lang === 'es' ? 'Química Idol' : lang === 'pt' ? 'Química Idol' : 'Idol Chemistry'}
               </Link>

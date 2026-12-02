@@ -10,6 +10,12 @@ import {
   trackMapSpotClick,
   trackMapNavClick,
   trackMapSaveSpot,
+  trackPersonalColorStart,
+  trackPersonalColorComplete,
+  trackPersonalColorCardDownload,
+  trackPersonalColorShare,
+  trackPersonalColorDrapeToggle,
+  trackPersonalColorCtaClick,
 } from '../analytics';
 
 describe('analytics tracking helpers', () => {
@@ -181,6 +187,69 @@ describe('analytics tracking helpers', () => {
       saved: true,
       total_saved: 3,
       language: 'ko',
+    });
+  });
+
+  it('sends personal color tracking events with expected snake_case params', () => {
+    const gtag = vi.fn();
+    vi.stubGlobal('window', { gtag });
+
+    trackPersonalColorStart({ lang: 'en', source: 'spotlight_cta' });
+    trackPersonalColorComplete({
+      seasonId: 'summer-mute',
+      baseSeason: 'summer',
+      undertone: 'cool',
+      confidence: 94,
+      lang: 'es',
+    });
+    trackPersonalColorCardDownload({ seasonId: 'summer-mute', lang: 'pt' });
+    trackPersonalColorShare({
+      method: 'hex_copy',
+      seasonId: 'summer-mute',
+      lang: 'ko',
+    });
+    trackPersonalColorDrapeToggle({
+      action: 'split_compare',
+      seasonId: 'summer-mute',
+      swatchHex: '#C6909F',
+      lang: 'en',
+    });
+    trackPersonalColorCtaClick({
+      target: 'chemistry',
+      seasonId: 'summer-mute',
+      lang: 'en',
+    });
+
+    expect(gtag).toHaveBeenNthCalledWith(1, 'event', 'personal_color_start', {
+      language: 'en',
+      source: 'spotlight_cta',
+    });
+    expect(gtag).toHaveBeenNthCalledWith(2, 'event', 'personal_color_complete', {
+      season_id: 'summer-mute',
+      base_season: 'summer',
+      undertone: 'cool',
+      confidence: 94,
+      language: 'es',
+    });
+    expect(gtag).toHaveBeenNthCalledWith(3, 'event', 'personal_color_card_download', {
+      season_id: 'summer-mute',
+      language: 'pt',
+    });
+    expect(gtag).toHaveBeenNthCalledWith(4, 'event', 'personal_color_share', {
+      method: 'hex_copy',
+      season_id: 'summer-mute',
+      language: 'ko',
+    });
+    expect(gtag).toHaveBeenNthCalledWith(5, 'event', 'personal_color_drape_toggle', {
+      action: 'split_compare',
+      season_id: 'summer-mute',
+      swatch_hex: '#C6909F',
+      language: 'en',
+    });
+    expect(gtag).toHaveBeenNthCalledWith(6, 'event', 'personal_color_cta_click', {
+      target: 'chemistry',
+      season_id: 'summer-mute',
+      language: 'en',
     });
   });
 });

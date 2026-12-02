@@ -1,6 +1,11 @@
 'use client';
 
-import React, { createContext, useContext, useState } from 'react';
+import React, {
+  createContext,
+  useContext,
+  useState,
+  useSyncExternalStore,
+} from 'react';
 
 export interface LevelInfo {
   level: number;
@@ -21,6 +26,64 @@ export const LEVELS: LevelInfo[] = [
   { level: 5, title: 'Global Legend', titleKo: '월드 레전드', titleEs: 'Leyenda Global', titlePt: 'Lenda Global', minXP: 1000, nextXP: 2000, badgeEmoji: '👑' },
 ];
 
+const DEFAULT_XP = 60;
+const DEFAULT_STREAK = 1;
+const SERVER_SNAPSHOT = `${DEFAULT_XP}|${DEFAULT_STREAK}|0`;
+
+const listeners = new Set<() => void>();
+const memoryState = {
+  xp: DEFAULT_XP,
+  streak: DEFAULT_STREAK,
+  questDate: '',
+};
+
+function emitGameStorageChange(): void {
+  listeners.forEach((listener) => listener());
+}
+
+function readFiniteStoredNumber(key: string, fallback: number): number {
+  try {
+    const raw = window.localStorage.getItem(key);
+    if (raw === null || raw.trim() === '') return fallback;
+    const parsed = Number(raw);
+    return Number.isFinite(parsed) ? parsed : fallback;
+  } catch {
+    return fallback;
+  }
+}
+
+function readGameSnapshot(): string {
+  if (typeof window === 'undefined') return SERVER_SNAPSHOT;
+  try {
+    const xp = readFiniteStoredNumber('kpulse_xp', memoryState.xp);
+    const streak = readFiniteStoredNumber('kpulse_streak', memoryState.streak);
+    const questDate =
+      window.localStorage.getItem('kpulse_quest_date') ?? memoryState.questDate;
+    const completed = questDate === new Date().toDateString();
+    return `${xp}|${streak}|${completed ? '1' : '0'}`;
+  } catch {
+    const completed = memoryState.questDate === new Date().toDateString();
+    return `${memoryState.xp}|${memoryState.streak}|${completed ? '1' : '0'}`;
+  }
+}
+
+function subscribeGameStorage(listener: () => void): () => void {
+  listeners.add(listener);
+  if (typeof window !== 'undefined') {
+    window.addEventListener('storage', listener);
+  }
+  return () => {
+    listeners.delete(listener);
+    if (typeof window !== 'undefined') {
+      window.removeEventListener('storage', listener);
+    }
+  };
+}
+
+function getServerGameSnapshot(): string {
+  return SERVER_SNAPSHOT;
+}
+
 interface GameContextType {
   xp: number;
   streak: number;
@@ -36,35 +99,17 @@ interface GameContextType {
 const GameContext = createContext<GameContextType | undefined>(undefined);
 
 export function GameProvider({ children }: { children: React.ReactNode }) {
-  const [xp, setXp] = useState<number>(() => {
-    if (typeof window === 'undefined') return 60;
-    try {
-      const saved = localStorage.getItem('kpulse_xp');
-      return saved ? Number(saved) : 60;
-    } catch {
-      return 60;
-    }
-  });
-
-  const [streak, setStreak] = useState<number>(() => {
-    if (typeof window === 'undefined') return 1;
-    try {
-      const saved = localStorage.getItem('kpulse_streak');
-      return saved ? Number(saved) : 1;
-    } catch {
-      return 1;
-    }
-  });
-
-  const [dailyQuestCompleted, setDailyQuestCompleted] = useState<boolean>(() => {
-    if (typeof window === 'undefined') return false;
-    try {
-      const savedQuest = localStorage.getItem('kpulse_quest_date');
-      return savedQuest === new Date().toDateString();
-    } catch {
-      return false;
-    }
-  });
+  const snapshot = useSyncExternalStore(
+    subscribeGameStorage,
+    readGameSnapshot,
+    getServerGameSnapshot
+  );
+  const [xpStr, streakStr, questFlag] = snapshot.split('|');
+  const parsedXp = Number(xpStr);
+  const parsedStreak = Number(streakStr);
+  const xp = Number.isFinite(parsedXp) ? parsedXp : DEFAULT_XP;
+  const streak = Number.isFinite(parsedStreak) ? parsedStreak : DEFAULT_STREAK;
+  const dailyQuestCompleted = questFlag === '1';
 
   const [floatingXP, setFloatingXP] = useState<number | null>(null);
 
@@ -81,11 +126,18 @@ export function GameProvider({ children }: { children: React.ReactNode }) {
   const xpToNextLevel = nextLevel ? Math.max(0, nextLevel.minXP - xp) : 0;
 
   const addXP = (amount: number) => {
-    setXp((prev) => {
-      const newXP = prev + amount;
-      localStorage.setItem('kpulse_xp', String(newXP));
-      return newXP;
-    });
+    const currentXp =
+      typeof window !== 'undefined'
+        ? readFiniteStoredNumber('kpulse_xp', memoryState.xp)
+        : memoryState.xp;
+    const newXP = currentXp + amount;
+    memoryState.xp = newXP;
+    try {
+      window.localStorage.setItem('kpulse_xp', String(newXP));
+    } catch {
+      // Fallback to memoryState when storage is unavailable
+    }
+    emitGameStorageChange();
 
     setFloatingXP(amount);
     setTimeout(() => setFloatingXP(null), 2000);
@@ -93,15 +145,21 @@ export function GameProvider({ children }: { children: React.ReactNode }) {
 
   const completeDailyQuest = () => {
     if (dailyQuestCompleted) return;
-    setDailyQuestCompleted(true);
     const today = new Date().toDateString();
-    localStorage.setItem('kpulse_quest_date', today);
+    memoryState.questDate = today;
+    const currentStreak =
+      typeof window !== 'undefined'
+        ? readFiniteStoredNumber('kpulse_streak', memoryState.streak)
+        : memoryState.streak;
+    const nextStreak = currentStreak + 1;
+    memoryState.streak = nextStreak;
+    try {
+      window.localStorage.setItem('kpulse_quest_date', today);
+      window.localStorage.setItem('kpulse_streak', String(nextStreak));
+    } catch {
+      // Fallback to memoryState when storage is unavailable
+    }
     addXP(100);
-    setStreak((prev) => {
-      const nextStreak = prev + 1;
-      localStorage.setItem('kpulse_streak', String(nextStreak));
-      return nextStreak;
-    });
   };
 
   return (

@@ -18,6 +18,7 @@ const FORMAT_DIRS = [
   'korean-name',
   'courses',
   'spots',
+  'personal-color',
 ];
 const LEGACY_DIRS = ['main', 'es'];
 const FONT_KOREAN =
@@ -173,6 +174,11 @@ function getTargetBoard(groupKey, lang) {
     if (lang === 'es') return 'Tu Nombre Coreano, Significado Hanja y Cultura Coreana 🇰🇷✨';
     if (lang === 'pt') return 'Seu Nome Coreano, Significado Hanja e Cultura Coreana 🇰🇷✨';
     return 'Korean Name Generator, Hangul Aesthetic & K-Saju Meanings 🇰🇷✨';
+  }
+  if (groupKey === 'personal-color') {
+    if (lang === 'es') return 'Colorimetría Coreana, Paleta de Colores y Estilo K-Beauty 🎨🇰🇷';
+    if (lang === 'pt') return 'Coloração Pessoal Coreana, Paleta de Cores e K-Beauty 🎨🇰🇷';
+    return 'Korean Personal Color Analysis & 12-Season Palettes 🎨🇰🇷';
   }
   if (groupKey === 'korea-travel') {
     if (lang === 'es') return 'Guía de Viaje a Corea y Mapa K-Pop (Seúl, Busán y Gangneung) 📍🇰🇷';
@@ -2784,6 +2790,512 @@ async function generateFormatHSpot(cfg, lang) {
   };
 }
 
+function getPersonalColorContrastInk(hex) {
+  const clean = String(hex || '#14151A').replace('#', '');
+  if (clean.length !== 6) return '#FFFFFF';
+  const r = parseInt(clean.slice(0, 2), 16) / 255;
+  const g = parseInt(clean.slice(2, 4), 16) / 255;
+  const b = parseInt(clean.slice(4, 6), 16) / 255;
+  const lum = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  return lum > 0.5 ? '#14151A' : '#FFFFFF';
+}
+
+const PERSONAL_COLOR_OVERVIEW_CONFIGS = [
+  {
+    id: 'overview-guide',
+    copy: {
+      es: {
+        badge: 'GUÍA DE 12 ESTACIONES · SEÚL',
+        line1: '¿Cuál es tu estación',
+        line2: 'de colorimetría coreana?',
+        sub: 'Descubre tus 8 códigos HEX, maquillaje K-Beauty y espejo virtual',
+        cta: 'HACER TEST DE 60S →',
+        title: 'Test de Colorimetría Coreana 12 Estaciones 🎨 Descubre tu Paleta y Códigos HEX',
+        desc: 'Guarda esta guía visual de colorimetría coreana (Primavera, Verano, Otoño e Invierno en 12 subtonos). Haz el test interactivo de 10 pasos para descubrir tus 8 colores ideales, tonos a evitar y labial K-Beauty.',
+      },
+      en: {
+        badge: 'SEOUL 12-SEASON STUDIO GUIDE',
+        line1: 'Korean 12-Season',
+        line2: 'Personal Color Palette',
+        sub: 'Find your undertone, 8 wearable HEX codes & K-Beauty lip shades',
+        cta: 'TAKE 60S DIAGNOSIS →',
+        title: 'Korean 12-Season Personal Color Guide & Palette Chart 🎨 Find Your Best HEX Colors',
+        desc: 'Save this Korean 12-season color analysis cheat sheet covering Spring, Summer, Autumn, and Winter sub-tones. Take our 60-second draping test for your 8 best HEX swatches, makeup shades, and virtual drape mirror.',
+      },
+      pt: {
+        badge: 'GUIA DAS 12 ESTAÇÕES · SEUL',
+        line1: 'Coloração Pessoal',
+        line2: 'Coreana em 12 Estações',
+        sub: 'Descubra sua cartela com 8 códigos HEX, maquiagem e espelho virtual',
+        cta: 'FAZER TESTE DE 60S →',
+        title: 'Guia de Coloração Pessoal Coreana 12 Estações 🎨 Descubra Sua Cartela e Códigos HEX',
+        desc: 'Salve este guia de coloração pessoal coreana com Primavera, Verão, Outono e Inverno em 12 subtons. Faça o teste gratuito em 10 etapas para descobrir suas 8 cores ideais e tons K-Beauty.',
+      },
+    },
+  },
+  {
+    id: 'undertone-check',
+    copy: {
+      es: {
+        badge: 'SUBTONO CÁLIDO VS FRÍO · GUÍA VISUAL',
+        line1: 'Cálido vs Frío:',
+        line2: 'Prueba Rápida de Colorimetría',
+        sub: 'Compara metales, blancos, labiales y neutros antes del test',
+        cta: 'PROBAR EN EL ESPEJO →',
+        title: 'Subtono Cálido vs Frío: Guía Rápida de Colorimetría Coreana y Draping',
+        desc: '¿No sabes si eres tono cálido o frío? Compara oro vs plata, blanco marfil vs blanco óptico, coral vs rosa frío y descubre tu estación exacta entre las 12 subestaciones coreanas.',
+      },
+      en: {
+        badge: 'WARM VS COOL UNDERTONE CHEAT SHEET',
+        line1: 'Warm vs Cool Undertone:',
+        line2: 'Seoul Draping Cheat Sheet',
+        sub: 'Compare metals, whites, lip drapes & coat neutrals in seconds',
+        cta: 'TEST YOUR TONE FREE →',
+        title: 'Warm vs Cool Undertone Cheat Sheet 🎨 Korean Personal Color Draping Guide',
+        desc: 'Not sure whether you suit Warm Spring/Autumn or Cool Summer/Winter? Compare gold vs silver, ivory vs optic white, coral vs berry lips, then run our 10-step 12-season draping test.',
+      },
+      pt: {
+        badge: 'SUBTOM QUENTE VS FRIO · GUIA VISUAL',
+        line1: 'Subtom Quente vs Frio:',
+        line2: 'Guia Rápido de Draping',
+        sub: 'Compare metais, brancos, batons e neutros antes do teste completo',
+        cta: 'TESTAR SUA CARTELA →',
+        title: 'Subtom Quente vs Frio: Guia Prático de Coloração Pessoal Coreana',
+        desc: 'Ficou em dúvida entre subtom quente ou frio? Compare ouro vs prata, marfim vs branco óptico, coral vs rosa frio e descubra qual das 12 estações coreanas valoriza você.',
+      },
+    },
+  },
+];
+
+async function generateFormatIPersonalColorSeason(season, lang) {
+  const seasonName = stripEmojis(season.name[lang] || season.name.en);
+  const tagline = stripEmojis(season.tagline[lang] || season.tagline.en);
+  const tagLines = wrapText(tagline, 54, 2);
+
+  const labels = {
+    es: {
+      masthead: 'K-PULSE · COLORIMETRÍA 12 ESTACIONES',
+      best8: '8 COLORES IDEALES (CÓDIGOS HEX)',
+      avoid4: '4 TONOS A EVITAR',
+      lip: 'LABIAL K-BEAUTY',
+      metal: 'METALES IDEALES',
+      idols: 'REFERENCIA DE ESTILO K-POP',
+      cta: 'COMPROBAR SI ES TU ESTACIÓN →',
+      pinTitle: `Paleta ${seasonName} (${season.koreanLabel}) 🎨 8 Códigos HEX, Maquillaje y Guía K-Beauty`,
+      pinDesc: `Guarda tu cartilla de colorimetría coreana ${seasonName} (${season.koreanLabel}): ${season.bestColors
+        .slice(0, 4)
+        .map((c) => `${c.name.es} (${c.hex})`)
+        .join(', ')} y labial ${season.makeup.lip.shade.es}. Haz el test completo y prueba el espejo virtual gratis.`,
+    },
+    pt: {
+      masthead: 'K-PULSE · COLORAÇÃO 12 ESTAÇÕES',
+      best8: '8 CORES PRINCIPAIS (CÓDIGOS HEX)',
+      avoid4: '4 TONS PARA EVITAR',
+      lip: 'BATOM K-BEAUTY',
+      metal: 'METAIS IDEAIS',
+      idols: 'REFERÊNCIA DE ESTILO K-POP',
+      cta: 'TESTAR SE ESTA É SUA CARTELA →',
+      pinTitle: `Cartela ${seasonName} (${season.koreanLabel}) 🎨 8 Códigos HEX, Batom e Guia K-Beauty`,
+      pinDesc: `Salve sua cartela de coloração pessoal coreana ${seasonName} (${season.koreanLabel}): ${season.bestColors
+        .slice(0, 4)
+        .map((c) => `${c.name.pt} (${c.hex})`)
+        .join(', ')} e batom ${season.makeup.lip.shade.pt}. Faça o teste gratuito e use o provador virtual.`,
+    },
+    en: {
+      masthead: 'K-PULSE · SEOUL 12-SEASON PALETTE',
+      best8: 'BEST 8 SIGNATURE SWATCHES (HEX)',
+      avoid4: '4 SHADES TO AVOID',
+      lip: 'K-BEAUTY LIP SHADE',
+      metal: 'BEST METALS',
+      idols: 'K-POP PALETTE INSPIRATION',
+      cta: 'TEST IF THIS IS YOUR SEASON →',
+      pinTitle: `${seasonName} (${season.koreanLabel}) Color Palette 🎨 8 Best HEX Swatches & K-Beauty Guide`,
+      pinDesc: `Save this ${seasonName} (${season.koreanLabel}) Korean personal color cheat sheet with HEX codes: ${season.bestColors
+        .slice(0, 4)
+        .map((c) => `${c.name.en} (${c.hex})`)
+        .join(', ')}, plus K-Beauty lip shade (${season.makeup.lip.shade.en}) and styling notes.`,
+    },
+  }[lang];
+
+  const titleSize = seasonName.length > 22 ? 40 : 46;
+  const gridX = 68;
+  const tileW = 204;
+  const tileGap = 16;
+
+  const bestCardsSvg = season.bestColors
+    .slice(0, 8)
+    .map((sw, idx) => {
+      const col = idx % 4;
+      const row = Math.floor(idx / 4);
+      const tx = gridX + col * (tileW + tileGap);
+      const ty = 328 + row * 238;
+      const swName = trimWords(sw.name[lang] || sw.name.en, 18);
+      return `
+        <rect x="${tx}" y="${ty}" width="${tileW}" height="222" rx="18" fill="#FFFFFF" stroke="#E2DBD0" stroke-width="1.5"/>
+        <rect x="${tx + 12}" y="${ty + 12}" width="${tileW - 24}" height="128" rx="12" fill="${sw.hex}" stroke="rgba(20,21,26,0.12)" stroke-width="1.5"/>
+        <text x="${tx + tileW / 2}" y="${ty + 170}" fill="#14151A" font-family="${FONT_KOREAN}" font-size="16" font-weight="800" text-anchor="middle">
+          ${escapeXml(swName)}
+        </text>
+        <text x="${tx + tileW / 2}" y="${ty + 198}" fill="#78716C" font-family="monospace" font-size="16" font-weight="700" text-anchor="middle">
+          ${escapeXml(sw.hex.toUpperCase())}
+        </text>
+      `;
+    })
+    .join('');
+
+  const avoidCardsSvg = season.avoidColors
+    .slice(0, 4)
+    .map((sw, idx) => {
+      const ax = gridX + idx * (tileW + tileGap);
+      const ay = 856;
+      const slashColor = getPersonalColorContrastInk(sw.hex);
+      const rawAName = stripEmojis(sw.name[lang] || sw.name.en);
+      const aNameLines = wrapText(rawAName, 14, 2);
+      return `
+        <rect x="${ax}" y="${ay}" width="${tileW}" height="96" rx="16" fill="#FFFFFF" stroke="#E2DBD0" stroke-width="1.5"/>
+        <rect x="${ax + 12}" y="${ay + 22}" width="52" height="52" rx="10" fill="${sw.hex}" stroke="rgba(20,21,26,0.14)" stroke-width="1.5"/>
+        <line x1="${ax + 18}" y1="${ay + 68}" x2="${ax + 58}" y2="${ay + 28}" stroke="${slashColor}" stroke-width="2.5" opacity="0.72"/>
+        ${
+          aNameLines.length > 1
+            ? `<text x="${ax + 72}" y="${ay + 33}" fill="#44403C" font-family="${FONT_KOREAN}" font-size="12.5" font-weight="800">${escapeXml(aNameLines[0])}</text>
+               <text x="${ax + 72}" y="${ay + 49}" fill="#44403C" font-family="${FONT_KOREAN}" font-size="12.5" font-weight="800">${escapeXml(aNameLines[1])}</text>
+               <text x="${ax + 72}" y="${ay + 72}" fill="#78716C" font-family="monospace" font-size="13" font-weight="700">${escapeXml(sw.hex.toUpperCase())}</text>`
+            : `<text x="${ax + 72}" y="${ay + 42}" fill="#44403C" font-family="${FONT_KOREAN}" font-size="13.5" font-weight="800">${escapeXml(aNameLines[0])}</text>
+               <text x="${ax + 72}" y="${ay + 66}" fill="#78716C" font-family="monospace" font-size="14" font-weight="700">${escapeXml(sw.hex.toUpperCase())}</text>`
+        }
+      `;
+    })
+    .join('');
+
+  const lipLines = wrapText(season.makeup.lip.shade[lang] || season.makeup.lip.shade.en, 24, 2);
+  const metalLines = wrapText(season.styling.metals[lang] || season.styling.metals.en, 32, 2);
+  const idolText = season.idolReferences
+    .slice(0, 3)
+    .map((r) => `${r.name} (${r.group})`)
+    .join('  ·  ');
+  const idolLines = wrapText(idolText, 64, 2);
+
+  const footerPath =
+    lang === 'en'
+      ? `KPULSEQUIZ.COM/PERSONAL-COLOR?SEASON=${season.id.toUpperCase()}`
+      : `KPULSEQUIZ.COM/${lang.toUpperCase()}/PERSONAL-COLOR?SEASON=${season.id.toUpperCase()}`;
+
+  const svg = `
+  <svg width="1000" height="1500" viewBox="0 0 1000 1500" xmlns="http://www.w3.org/2000/svg">
+    <rect width="1000" height="1500" fill="#F7F5F1"/>
+    <rect x="0" y="0" width="1000" height="18" fill="${season.accentHex}"/>
+    <rect x="30" y="34" width="940" height="1432" rx="32" fill="none" stroke="#DDD7CC" stroke-width="2.5"/>
+
+    <!-- Top Masthead -->
+    <text x="68" y="92" fill="#57534E" font-family="${FONT_KOREAN}" font-size="19" font-weight="800" letter-spacing="1.6">
+      ${escapeXml(labels.masthead)}
+    </text>
+    <rect x="698" y="58" width="234" height="46" rx="12" fill="#FFFFFF" stroke="#DDD7CC" stroke-width="1.5"/>
+    <text x="815" y="88" fill="#14151A" font-family="${FONT_KOREAN}" font-size="20" font-weight="900" text-anchor="middle">
+      ${escapeXml(season.koreanLabel)}
+    </text>
+
+    <!-- Season Title + Tagline -->
+    <text x="500" y="176" fill="#14151A" font-family="${FONT_KOREAN}" font-size="${titleSize}" font-weight="900" text-anchor="middle">
+      ${escapeXml(seasonName)}
+    </text>
+    ${tagLines
+      .map(
+        (line, i) => `
+    <text x="500" y="${224 + i * 30}" fill="#57534E" font-family="${FONT_KOREAN}" font-size="21" font-weight="700" text-anchor="middle">
+      ${escapeXml(line)}
+    </text>`
+      )
+      .join('')}
+
+    <!-- Best 8 Swatches -->
+    <text x="68" y="308" fill="#57534E" font-family="${FONT_KOREAN}" font-size="18" font-weight="900" letter-spacing="1.2">
+      ${escapeXml(labels.best8)}
+    </text>
+    ${bestCardsSvg}
+
+    <!-- Avoid 4 Swatches -->
+    <text x="68" y="838" fill="#57534E" font-family="${FONT_KOREAN}" font-size="18" font-weight="900" letter-spacing="1.2">
+      ${escapeXml(labels.avoid4)}
+    </text>
+    ${avoidCardsSvg}
+
+    <!-- K-Beauty & Styling Summary Card -->
+    <rect x="68" y="978" width="864" height="222" rx="22" fill="#FFFFFF" stroke="#DDD7CC" stroke-width="2"/>
+    <circle cx="114" cy="1038" r="22" fill="${season.makeup.lip.hex}" stroke="rgba(20,21,26,0.14)" stroke-width="1.5"/>
+    <text x="152" y="1014" fill="#78716C" font-family="${FONT_KOREAN}" font-size="13.5" font-weight="800" letter-spacing="1">
+      ${escapeXml(labels.lip)}
+    </text>
+    ${lipLines
+      .map(
+        (l, idx) => `
+    <text x="152" y="${1040 + idx * 24}" fill="#14151A" font-family="${FONT_KOREAN}" font-size="18" font-weight="800">
+      ${escapeXml(l)}
+    </text>`
+      )
+      .join('')}
+
+    <line x1="486" y1="998" x2="486" y2="1084" stroke="#EFEAE1" stroke-width="2"/>
+    <text x="510" y="1014" fill="#78716C" font-family="${FONT_KOREAN}" font-size="13.5" font-weight="800" letter-spacing="1">
+      ${escapeXml(labels.metal)}
+    </text>
+    ${metalLines
+      .map(
+        (l, idx) => `
+    <text x="510" y="${1040 + idx * 24}" fill="#14151A" font-family="${FONT_KOREAN}" font-size="17" font-weight="800">
+      ${escapeXml(l)}
+    </text>`
+      )
+      .join('')}
+
+    <line x1="96" y1="1098" x2="904" y2="1098" stroke="#EFEAE1" stroke-width="2"/>
+    <text x="98" y="1126" fill="#78716C" font-family="${FONT_KOREAN}" font-size="13.5" font-weight="800" letter-spacing="1">
+      ${escapeXml(labels.idols)}
+    </text>
+    ${idolLines
+      .map(
+        (l, idx) => `
+    <text x="98" y="${1156 + idx * 26}" fill="#14151A" font-family="${FONT_KOREAN}" font-size="20" font-weight="800">
+      ${escapeXml(l)}
+    </text>`
+      )
+      .join('')}
+
+    <!-- Primary Dark CTA -->
+    <rect x="140" y="1236" width="720" height="90" rx="45" fill="#14151A"/>
+    <text x="500" y="1290" fill="#FFFFFF" font-family="${FONT_KOREAN}" font-size="26" font-weight="900" letter-spacing="0.6" text-anchor="middle">
+      ${escapeXml(labels.cta)}
+    </text>
+
+    <!-- Footer -->
+    <text x="500" y="1394" fill="#78716C" font-family="monospace" font-size="16" font-weight="700" letter-spacing="1" text-anchor="middle">
+      ${escapeXml(footerPath.length > 52 ? footerPath.slice(0, 52) : footerPath)}
+    </text>
+  </svg>`;
+
+  const filename = `pcolor-${season.id}-${lang}.png`;
+  const relPath = `public/images/pinterest/personal-color/${filename}`;
+  const outPath = path.join(OUTPUT_DIR, 'personal-color', filename);
+
+  await writePng(svg, [], outPath, 90);
+
+  return {
+    isPersonalColorPack: true,
+    format: 'Personal Color Palette',
+    lang,
+    group: 'Personal Color',
+    imageFile: relPath,
+    targetBoard: getTargetBoard('personal-color', lang),
+    pinTitle: labels.pinTitle,
+    pinDescription: labels.pinDesc,
+    destinationUrl: buildPinUrl({
+      pathName: '/personal-color',
+      lang,
+      campaign: `personal_color_${season.id.replace(/-/g, '_')}_${lang}`,
+      content: 'palette_sheet',
+      extraParams: { season: season.id },
+    }),
+  };
+}
+
+async function generateFormatIPersonalColorOverview(cfg, seasons, lang) {
+  const copy = cfg.copy[lang];
+  const line1Size = copy.line1.length > 26 ? 44 : 50;
+  const line2Size = copy.line2.length > 28 ? 42 : 48;
+  const subLines = wrapText(copy.sub, 52, 2);
+
+  let bodySvg = '';
+
+  if (cfg.id === 'overview-guide') {
+    const baseGroups = [
+      {
+        title: lang === 'es' ? 'PRIMAVERA (Cálida)' : lang === 'pt' ? 'PRIMAVERA (Quente)' : 'SPRING (Warm)',
+        subs: 'Light · Bright · True',
+        accent: '#F29479',
+        chips: ['#F9B8A3', '#FCE29B', '#FF6B57', '#28C29F', '#7BC45A', '#D8A367'],
+      },
+      {
+        title: lang === 'es' ? 'VERANO (Fría)' : lang === 'pt' ? 'VERÃO (Fria)' : 'SUMMER (Cool)',
+        subs: 'Light · Mute · True',
+        accent: '#9EB7E5',
+        chips: ['#F3BBD0', '#C7B8E8', '#A9CBEF', '#C6909F', '#8FA4B8', '#D85F92'],
+      },
+      {
+        title: lang === 'es' ? 'OTOÑO (Cálida)' : lang === 'pt' ? 'OUTONO (Quente)' : 'AUTUMN (Warm)',
+        subs: 'Mute · True · Deep',
+        accent: '#B8532E',
+        chips: ['#E6DBC9', '#8F9B76', '#C0563B', '#D49A2A', '#6F2426', '#284534'],
+      },
+      {
+        title: lang === 'es' ? 'INVIERNO (Fría)' : lang === 'pt' ? 'INVERNO (Fria)' : 'WINTER (Cool)',
+        subs: 'Bright · True · Deep',
+        accent: '#254AA5',
+        chips: ['#D81B60', '#1E54D8', '#C4163D', '#5D1535', '#0F4A42', '#14151A'],
+      },
+    ];
+
+    bodySvg = baseGroups
+      .map((grp, idx) => {
+        const gy = 382 + idx * 198;
+        const chipsSvg = grp.chips
+          .map(
+            (hex, cIdx) =>
+              `<rect x="${102 + cIdx * 134}" y="${gy + 84}" width="120" height="68" rx="12" fill="${hex}" stroke="rgba(20,21,26,0.12)" stroke-width="1.5"/>`
+          )
+          .join('');
+        return `
+          <rect x="68" y="${gy}" width="864" height="176" rx="22" fill="#FFFFFF" stroke="#DDD7CC" stroke-width="2"/>
+          <circle cx="110" cy="${gy + 42}" r="10" fill="${grp.accent}"/>
+          <text x="132" y="${gy + 50}" fill="#14151A" font-family="${FONT_KOREAN}" font-size="25" font-weight="900">
+            ${escapeXml(grp.title)}
+          </text>
+          <text x="896" y="${gy + 48}" fill="#78716C" font-family="monospace" font-size="18" font-weight="700" text-anchor="end">
+            ${escapeXml(grp.subs)}
+          </text>
+          ${chipsSvg}
+        `;
+      })
+      .join('');
+  } else {
+    const compareRows = [
+      {
+        label: lang === 'es' ? 'Metales' : lang === 'pt' ? 'Metais' : 'Metals',
+        warmLabel: lang === 'es' ? 'Oro 18K' : lang === 'pt' ? 'Ouro 18K' : 'Yellow Gold',
+        warmHex: '#E5B84B',
+        coolLabel: lang === 'es' ? 'Plata / Platino' : lang === 'pt' ? 'Prata / Platina' : 'Silver / Platinum',
+        coolHex: '#D1D7E2',
+      },
+      {
+        label: lang === 'es' ? 'Blanco' : lang === 'pt' ? 'Branco' : 'Whites',
+        warmLabel: lang === 'es' ? 'Marfil Crema' : lang === 'pt' ? 'Marfim Creme' : 'Milk Ivory',
+        warmHex: '#F7ECD5',
+        coolLabel: lang === 'es' ? 'Blanco Óptico' : lang === 'pt' ? 'Branco Óptico' : 'Optic White',
+        coolHex: '#FFFFFF',
+      },
+      {
+        label: lang === 'es' ? 'Labios' : lang === 'pt' ? 'Batom' : 'Lips',
+        warmLabel: lang === 'es' ? 'Coral / Ladrillo' : lang === 'pt' ? 'Coral / Terracota' : 'Coral / Brick',
+        warmHex: '#EA6B4A',
+        coolLabel: lang === 'es' ? 'Rosa Frío / Baya' : lang === 'pt' ? 'Rosa Frio / Berry' : 'Rose / Berry',
+        coolHex: '#CE5084',
+      },
+      {
+        label: lang === 'es' ? 'Neutros' : lang === 'pt' ? 'Neutros' : 'Neutrals',
+        warmLabel: lang === 'es' ? 'Camello / Espresso' : lang === 'pt' ? 'Camelo / Espresso' : 'Camel / Espresso',
+        warmHex: '#C8925C',
+        coolLabel: lang === 'es' ? 'Gris / Marino' : lang === 'pt' ? 'Cinza / Marinho' : 'Charcoal / Navy',
+        coolHex: '#344973',
+      },
+      {
+        label: lang === 'es' ? 'Estaciones' : lang === 'pt' ? 'Estações' : 'Seasons',
+        warmLabel: lang === 'es' ? 'Primavera · Otoño' : lang === 'pt' ? 'Primavera · Outono' : 'Spring · Autumn',
+        warmHex: '#B8532E',
+        coolLabel: lang === 'es' ? 'Verano · Invierno' : lang === 'pt' ? 'Verão · Inverno' : 'Summer · Winter',
+        coolHex: '#254AA5',
+      },
+    ];
+
+    const colHeaderWarm =
+      lang === 'es' ? 'SUBTONO CÁLIDO' : lang === 'pt' ? 'SUBTOM QUENTE' : 'WARM UNDERTONE';
+    const colHeaderCool =
+      lang === 'es' ? 'SUBTONO FRÍO' : lang === 'pt' ? 'SUBTOM FRIO' : 'COOL UNDERTONE';
+
+    bodySvg = `
+      <rect x="68" y="382" width="418" height="60" rx="14" fill="#F29479"/>
+      <text x="277" y="420" fill="#14151A" font-family="${FONT_KOREAN}" font-size="22" font-weight="900" text-anchor="middle">
+        ${escapeXml(colHeaderWarm)}
+      </text>
+      <rect x="514" y="382" width="418" height="60" rx="14" fill="#254AA5"/>
+      <text x="723" y="420" fill="#FFFFFF" font-family="${FONT_KOREAN}" font-size="22" font-weight="900" text-anchor="middle">
+        ${escapeXml(colHeaderCool)}
+      </text>
+      ${compareRows
+        .map((r, i) => {
+          const ry = 464 + i * 144;
+          return `
+            <rect x="68" y="${ry}" width="418" height="124" rx="18" fill="#FFFFFF" stroke="#E2DBD0" stroke-width="1.5"/>
+            <rect x="88" y="${ry + 24}" width="76" height="76" rx="14" fill="${r.warmHex}" stroke="rgba(20,21,26,0.14)" stroke-width="1.5"/>
+            <text x="184" y="${ry + 48}" fill="#78716C" font-family="monospace" font-size="15" font-weight="700">${escapeXml(r.label.toUpperCase())}</text>
+            <text x="184" y="${ry + 84}" fill="#14151A" font-family="${FONT_KOREAN}" font-size="23" font-weight="800">${escapeXml(r.warmLabel)}</text>
+
+            <rect x="514" y="${ry}" width="418" height="124" rx="18" fill="#FFFFFF" stroke="#E2DBD0" stroke-width="1.5"/>
+            <rect x="534" y="${ry + 24}" width="76" height="76" rx="14" fill="${r.coolHex}" stroke="rgba(20,21,26,0.14)" stroke-width="1.5"/>
+            <text x="630" y="${ry + 48}" fill="#78716C" font-family="monospace" font-size="15" font-weight="700">${escapeXml(r.label.toUpperCase())}</text>
+            <text x="630" y="${ry + 84}" fill="#14151A" font-family="${FONT_KOREAN}" font-size="23" font-weight="800">${escapeXml(r.coolLabel)}</text>
+          `;
+        })
+        .join('')}
+    `;
+  }
+
+  void seasons;
+  const footerPath =
+    lang === 'en'
+      ? 'KPULSEQUIZ.COM/PERSONAL-COLOR'
+      : `KPULSEQUIZ.COM/${lang.toUpperCase()}/PERSONAL-COLOR`;
+
+  const svg = `
+  <svg width="1000" height="1500" viewBox="0 0 1000 1500" xmlns="http://www.w3.org/2000/svg">
+    <rect width="1000" height="1500" fill="#F7F5F1"/>
+    <rect x="0" y="0" width="1000" height="16" fill="#14151A"/>
+    <rect x="30" y="34" width="940" height="1432" rx="32" fill="none" stroke="#DDD7CC" stroke-width="2.5"/>
+
+    <rect x="200" y="66" width="600" height="46" rx="23" fill="#FFFFFF" stroke="#DDD7CC" stroke-width="1.5"/>
+    <text x="500" y="96" fill="#14151A" font-family="${FONT_KOREAN}" font-size="18" font-weight="900" letter-spacing="1.2" text-anchor="middle">
+      ${escapeXml(copy.badge)}
+    </text>
+
+    <text x="500" y="182" fill="#14151A" font-family="${FONT_KOREAN}" font-size="${line1Size}" font-weight="800" text-anchor="middle">
+      ${escapeXml(copy.line1)}
+    </text>
+    <text x="500" y="250" fill="#14151A" font-family="${FONT_KOREAN}" font-size="${line2Size}" font-weight="900" text-anchor="middle">
+      ${escapeXml(copy.line2)}
+    </text>
+    ${subLines
+      .map(
+        (line, i) => `
+    <text x="500" y="${302 + i * 30}" fill="#57534E" font-family="${FONT_KOREAN}" font-size="22" font-weight="700" text-anchor="middle">
+      ${escapeXml(line)}
+    </text>`
+      )
+      .join('')}
+
+    ${bodySvg}
+
+    <rect x="140" y="1232" width="720" height="92" rx="46" fill="#14151A"/>
+    <text x="500" y="1287" fill="#FFFFFF" font-family="${FONT_KOREAN}" font-size="28" font-weight="900" letter-spacing="0.8" text-anchor="middle">
+      ${escapeXml(copy.cta)}
+    </text>
+
+    <text x="500" y="1392" fill="#78716C" font-family="monospace" font-size="18" font-weight="700" letter-spacing="2" text-anchor="middle">
+      ${escapeXml(footerPath)}
+    </text>
+  </svg>`;
+
+  const filename = `pcolor-${cfg.id}-${lang}.png`;
+  const relPath = `public/images/pinterest/personal-color/${filename}`;
+  const outPath = path.join(OUTPUT_DIR, 'personal-color', filename);
+
+  await writePng(svg, [], outPath, 90);
+
+  return {
+    isPersonalColorPack: true,
+    format: 'Personal Color Studio',
+    lang,
+    group: 'Personal Color',
+    imageFile: relPath,
+    targetBoard: getTargetBoard('personal-color', lang),
+    pinTitle: copy.title,
+    pinDescription: copy.desc,
+    destinationUrl: buildPinUrl({
+      pathName: '/personal-color',
+      lang,
+      campaign: `personal_color_${cfg.id.replace(/-/g, '_')}_${lang}`,
+      content: cfg.id,
+    }),
+  };
+}
+
 function writeManifestFiles(rows) {
   // Sort ES -> PT -> EN, then by format and group
   const langRank = { es: 0, pt: 1, en: 2 };
@@ -2892,6 +3404,53 @@ function writeManifestFiles(rows) {
   }
 
   fs.writeFileSync(path.join(OUTPUT_DIR, 'NEW_PINS_GUIDE.md'), newMd.join('\n'), 'utf8');
+
+  // 4. Dedicated Personal Color Manifest & Quick Copy-Paste Guide (42 pins)
+  const pcolorRows = sorted.filter((r) => r.isPersonalColorPack);
+  const pcolorCsvLines = [
+    csvHeader.join(','),
+    ...pcolorRows.map((r) =>
+      [r.format, r.lang.toUpperCase(), r.group, r.imageFile, r.targetBoard, r.pinTitle, r.pinDescription, r.destinationUrl]
+        .map(csvEscape)
+        .join(',')
+    ),
+  ];
+  fs.writeFileSync(
+    path.join(OUTPUT_DIR, 'personal-color-pins-manifest.csv'),
+    '\uFEFF' + pcolorCsvLines.join('\r\n'),
+    'utf8'
+  );
+
+  const pcolorMd = [];
+  pcolorMd.push('# 🎨 K-Pulse 한국 퍼스널 컬러 진단 핀터레스트 업로드 가이드 (42장 · 복사-붙여넣기용)');
+  pcolorMd.push('');
+  pcolorMd.push(`> **12계절 팔레트 치트시트(36장)** + **스튜디오 인트로/언더톤 비교(6장)** = 총 **${pcolorRows.length}장**입니다.`);
+  pcolorMd.push('> 모든 링크에 `/es/...` · `/pt/...` 정적 다국어 경로 + `?season=...` + `utm_source=pinterest` 파라미터가 포함되어 있습니다.');
+  pcolorMd.push('');
+
+  for (const l of ['es', 'pt', 'en']) {
+    const items = pcolorRows.filter((r) => r.lang === l);
+    pcolorMd.push(`## ${sectionLabels[l]} (${items.length}장)`);
+    pcolorMd.push('');
+    for (const r of items) {
+      pcolorMd.push(`### [${r.format}] ${r.pinTitle}`);
+      pcolorMd.push(`- **Image File**: \`${r.imageFile}\``);
+      pcolorMd.push(`- **Target Board**: \`${r.targetBoard}\``);
+      pcolorMd.push(`- **Pin Title**: \`${r.pinTitle}\``);
+      pcolorMd.push(`- **Pin Description**:`);
+      pcolorMd.push('```text');
+      pcolorMd.push(r.pinDescription);
+      pcolorMd.push('```');
+      pcolorMd.push(`- **Destination URL**: ${r.destinationUrl}`);
+      pcolorMd.push('');
+    }
+  }
+
+  fs.writeFileSync(
+    path.join(OUTPUT_DIR, 'PERSONAL_COLOR_PINS_GUIDE.md'),
+    pcolorMd.join('\n'),
+    'utf8'
+  );
 
   return sorted;
 }
@@ -3006,6 +3565,19 @@ async function main() {
   for (const spotCfg of SPOT_PIN_CONFIGS) {
     for (const lang of LANGS) {
       rows.push(await generateFormatHSpot(spotCfg, lang));
+    }
+  }
+
+  // Format I (Korean 12-Season Personal Color Pins): 36 season sheets + 6 studio hooks = 42 pins
+  const { PERSONAL_COLOR_SEASONS } = require('../src/data/personalColor.ts');
+  for (const season of PERSONAL_COLOR_SEASONS) {
+    for (const lang of LANGS) {
+      rows.push(await generateFormatIPersonalColorSeason(season, lang));
+    }
+  }
+  for (const overviewCfg of PERSONAL_COLOR_OVERVIEW_CONFIGS) {
+    for (const lang of LANGS) {
+      rows.push(await generateFormatIPersonalColorOverview(overviewCfg, PERSONAL_COLOR_SEASONS, lang));
     }
   }
 

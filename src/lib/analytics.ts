@@ -352,3 +352,87 @@ export function trackKoreanNameChemistryClick(params: {
     language: params.lang,
   });
 }
+
+export function trackPersonalColorStart(params: {
+  lang: Language;
+  source?: 'quiz_start' | 'spotlight_cta' | 'draping_duel' | 'pixel_scanner';
+}): void {
+  trackEvent('personal_color_start', {
+    language: params.lang,
+    source: params.source || 'quiz_start',
+  });
+}
+
+export function trackPersonalColorComplete(params: {
+  seasonId: string;
+  baseSeason: string;
+  undertone: string;
+  confidence: number;
+  lang: Language;
+}): void {
+  trackEvent('personal_color_complete', {
+    season_id: params.seasonId,
+    base_season: params.baseSeason,
+    undertone: params.undertone,
+    confidence: params.confidence,
+    language: params.lang,
+  });
+}
+
+export function trackPersonalColorCardDownload(params: {
+  seasonId: string;
+  lang: Language;
+  cardFormat?: 'palette_card' | 'four_cut';
+}): void {
+  trackEvent('personal_color_card_download', {
+    season_id: params.seasonId,
+    language: params.lang,
+    ...(params.cardFormat ? { card_format: params.cardFormat } : {}),
+  });
+}
+
+export function trackPersonalColorShare(params: {
+  method: 'link_copy' | 'whatsapp' | 'twitter' | 'hex_copy';
+  seasonId: string;
+  lang: Language;
+}): void {
+  trackEvent('personal_color_share', {
+    method: params.method,
+    season_id: params.seasonId,
+    language: params.lang,
+  });
+}
+
+export function trackPersonalColorDrapeToggle(params: {
+  action:
+    | 'select_swatch'
+    | 'split_compare'
+    | 'upload_photo'
+    | 'clear_photo'
+    | 'matrix_preview'
+    | 'live_camera_start'
+    | 'live_camera_capture'
+    | 'split_slider';
+  seasonId: string;
+  swatchHex?: string;
+  lang: Language;
+}): void {
+  trackEvent('personal_color_drape_toggle', {
+    action: params.action,
+    season_id: params.seasonId,
+    swatch_hex: params.swatchHex,
+    language: params.lang,
+  });
+}
+
+export function trackPersonalColorCtaClick(params: {
+  target: 'chemistry' | 'korean_name' | 'quiz';
+  seasonId: string;
+  lang: Language;
+}): void {
+  trackEvent('personal_color_cta_click', {
+    target: params.target,
+    season_id: params.seasonId,
+    language: params.lang,
+  });
+}
