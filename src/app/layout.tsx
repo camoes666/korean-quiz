@@ -44,6 +44,7 @@ export const metadata: Metadata = {
     google: '5_kHZ_qOX7BeXe3ASq_I5sL5nEg7JBfryf-xdI-a6CI',
     other: {
       'msvalidate.01': '2E8E822334A1673278BB491BB72FAF20',
+      'p:domain_verify': '70791cd9d73ca247e8fd21657b225f88',
       ...(ADSENSE_CLIENT_ID ? { 'google-adsense-account': ADSENSE_CLIENT_ID } : {}),
     },
   },
